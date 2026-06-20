@@ -1,6 +1,7 @@
 const express = require('express');
 const logger  = require('./middleware/logger');
 const users   = require('./routes/users');
+const messages = require('./routes/messages');
 const { sendEmail } = require('./mailer');
 const { startScheduledTasks, buildSummaryText } = require('./scheduler');
 
@@ -37,6 +38,7 @@ app.post('/api/test-recap', async (req, res) => {
 });
 
 app.use('/api/users', users);
+app.use('/api/messages', messages);
 
 // ── Route inconnue (404) ──────────────────────────────────────────
 app.use((req, res) => {

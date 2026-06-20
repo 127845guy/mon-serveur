@@ -1,327 +1,479 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gestion des contacts</title>
-<style>
-  :root {
-    --bg: #0f1115;
-    --panel: #171a21;
-    --border: #262b35;
-    --text: #e4e6eb;
-    --muted: #8a8f99;
-    --accent: #4f8cff;
-    --accent-hover: #3a78ec;
-    --danger: #e5484d;
-    --danger-hover: #c93f43;
-    --success: #2dd4a7;
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Segoe UI", system-ui, sans-serif;
-    padding: 40px 20px;
-  }
-
-  .container {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  h1 {
-    font-size: 1.6rem;
-    margin-bottom: 4px;
-  }
-
-  .subtitle {
-    color: var(--muted);
-    margin-bottom: 28px;
-    font-size: 0.9rem;
-  }
-
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 24px;
-  }
-
-  .panel h2 {
-    font-size: 1rem;
-    margin: 0 0 16px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  form {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  input[type="text"],
-  input[type="email"] {
-    flex: 1;
-    min-width: 140px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 12px;
-    border-radius: 6px;
-    font-size: 0.95rem;
-  }
-
-  input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-
-  button {
-    border: none;
-    border-radius: 6px;
-    padding: 10px 16px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    font-weight: 600;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: white;
-  }
-  .btn-primary:hover { background: var(--accent-hover); }
-
-  .contact-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    gap: 12px;
-  }
-  .contact-row:last-child { border-bottom: none; }
-
-  .contact-info { min-width: 0; }
-  .contact-name { font-weight: 600; }
-  .contact-email { color: var(--muted); font-size: 0.85rem; }
-
-  .row-actions { display: flex; gap: 8px; flex-shrink: 0; }
-
-  .btn-edit {
-    background: transparent;
-    color: var(--accent);
-    border: 1px solid var(--border);
-  }
-  .btn-edit:hover { border-color: var(--accent); }
-
-  .btn-delete {
-    background: transparent;
-    color: var(--danger);
-    border: 1px solid var(--border);
-  }
-  .btn-delete:hover { border-color: var(--danger); }
-
-  .empty-state {
-    color: var(--muted);
-    font-size: 0.9rem;
-    text-align: center;
-    padding: 20px 0;
-  }
-
-  .status-msg {
-    font-size: 0.85rem;
-    margin-top: 10px;
-    min-height: 1.2em;
-  }
-  .status-msg.success { color: var(--success); }
-  .status-msg.error { color: var(--danger); }
-
-  .form-actions {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-    margin-top: 4px;
-  }
-
-  .btn-cancel {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    display: none;
-  }
-  .btn-cancel.visible { display: inline-block; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des contacts</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f5f7;
+      color: #1a1a1a;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 600px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #1a1a1a;
+    }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #444;
+    }
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: #4a7dff;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      transition: background 0.15s;
+    }
+    .btn-primary {
+      background: #4a7dff;
+      color: #fff;
+      margin-top: 0.5rem;
+    }
+    .btn-primary:hover { background: #3a6ae0; }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #333;
+    }
+    .btn-secondary:hover { background: #d1d5db; }
+    .form-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+    ul#contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 6px;
+    }
+    .contact-info strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+    .contact-info span {
+      font-size: 0.85rem;
+      color: #666;
+    }
+    .contact-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .btn-small {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+    }
+    .btn-edit {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .btn-edit:hover { background: #ffe9a8; }
+    .btn-delete {
+      background: #fde2e2;
+      color: #b02a2a;
+    }
+    .btn-delete:hover { background: #fac9c9; }
+    #empty-msg {
+      color: #888;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 1rem 0;
+    }
+    #error-msg {
+      color: #b02a2a;
+      font-size: 0.85rem;
+      display: none;
+    }
+    select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 70px;
+    }
+    select:focus, textarea:focus {
+      outline: none;
+      border-color: #4a7dff;
+    }
+    .message-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 6px;
+    }
+    .message-content {
+      flex: 1;
+    }
+    .message-content .meta {
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 0.25rem;
+    }
+    .message-content .meta strong {
+      color: #444;
+    }
+    .message-content p {
+      font-size: 0.9rem;
+      color: #333;
+      white-space: pre-wrap;
+    }
+    h2.section-title {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <h1>Gestion des contacts</h1>
 
-<div class="container">
-  <h1>📇 Gestion des contacts</h1>
-  <p class="subtitle">Connecté à l'API <code>/api/users</code></p>
+    <div class="card">
+      <form id="contact-form">
+        <input type="hidden" id="contact-id">
 
-  <div class="panel">
-    <h2 id="form-title">Ajouter un contact</h2>
-    <form id="contact-form">
-      <input type="text" id="input-name" placeholder="Nom" required>
-      <input type="email" id="input-email" placeholder="Email" required>
-      <div class="form-actions">
-        <button type="submit" class="btn-primary" id="submit-btn">Ajouter</button>
-        <button type="button" class="btn-cancel" id="cancel-btn">Annuler</button>
-      </div>
-    </form>
-    <div class="status-msg" id="status-msg"></div>
-  </div>
+        <label for="name">Nom</label>
+        <input type="text" id="name" required placeholder="Ex : Alice Martin">
 
-  <div class="panel">
-    <h2>Contacts</h2>
-    <div id="contact-list">
-      <p class="empty-state">Chargement...</p>
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="Ex : alice@example.com">
+
+        <p id="error-msg"></p>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn-primary" id="submit-btn">Ajouter</button>
+          <button type="button" class="btn-secondary" id="cancel-btn" style="display:none;">Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <ul id="contact-list"></ul>
+      <p id="empty-msg" style="display:none;">Aucun contact pour le moment.</p>
+    </div>
+
+    <h1>Messages reçus</h1>
+
+    <div class="card">
+      <form id="message-form">
+        <label for="message-user">Contact</label>
+        <select id="message-user" required>
+          <option value="">— Choisir un contact —</option>
+        </select>
+
+        <label for="message-text">Message</label>
+        <textarea id="message-text" required placeholder="Écris ton message ici..."></textarea>
+
+        <p id="message-error" style="color:#b02a2a; font-size:0.85rem; display:none;"></p>
+
+        <button type="submit" class="btn-primary">Envoyer</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <ul id="message-list"></ul>
+      <p id="message-empty" style="display:none;">Aucun message pour le moment.</p>
     </div>
   </div>
-</div>
 
-<script>
-  const API_URL = '/api/users';
+  <script>
+    const form = document.getElementById('contact-form');
+    const idField = document.getElementById('contact-id');
+    const nameField = document.getElementById('name');
+    const emailField = document.getElementById('email');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const list = document.getElementById('contact-list');
+    const emptyMsg = document.getElementById('empty-msg');
+    const errorMsg = document.getElementById('error-msg');
 
-  const form = document.getElementById('contact-form');
-  const inputName = document.getElementById('input-name');
-  const inputEmail = document.getElementById('input-email');
-  const formTitle = document.getElementById('form-title');
-  const submitBtn = document.getElementById('submit-btn');
-  const cancelBtn = document.getElementById('cancel-btn');
-  const statusMsg = document.getElementById('status-msg');
-  const contactList = document.getElementById('contact-list');
+    // ── Charger et afficher les contacts ──────────────────────
+    async function loadContacts() {
+      try {
+        const res = await fetch('/api/users');
+        const data = await res.json();
+        renderContacts(data.data || data); // selon le format de réponse de ton API
+      } catch (err) {
+        console.error('Erreur de chargement :', err);
+      }
+    }
 
-  let editingId = null; // null = mode ajout, sinon = mode modification
+    function renderContacts(contacts) {
+      list.innerHTML = '';
+      if (!contacts || contacts.length === 0) {
+        emptyMsg.style.display = 'block';
+      } else {
+        emptyMsg.style.display = 'none';
+        contacts.forEach(contact => {
+          const li = document.createElement('li');
+          li.className = 'contact-item';
+          li.innerHTML = `
+            <div class="contact-info">
+              <strong>${escapeHtml(contact.name)}</strong>
+              <span>${escapeHtml(contact.email)}</span>
+            </div>
+            <div class="contact-actions">
+              <button class="btn-small btn-edit" data-id="${contact.id}">Modifier</button>
+              <button class="btn-small btn-delete" data-id="${contact.id}">Supprimer</button>
+            </div>
+          `;
+          list.appendChild(li);
+        });
+      }
 
-  // Affiche un message temporaire sous le formulaire
-  function showStatus(text, type) {
-    statusMsg.textContent = text;
-    statusMsg.className = 'status-msg ' + type;
-    setTimeout(() => { statusMsg.textContent = ''; }, 3000);
-  }
+      // Remplit aussi le menu déroulant du formulaire de message
+      const select = document.getElementById('message-user');
+      const currentValue = select.value;
+      select.innerHTML = '<option value="">— Choisir un contact —</option>';
+      (contacts || []).forEach(contact => {
+        const option = document.createElement('option');
+        option.value = contact.id;
+        option.textContent = `${contact.name} (${contact.email})`;
+        select.appendChild(option);
+      });
+      select.value = currentValue;
+    }
 
-  // Récupère et affiche la liste des contacts
-  async function loadContacts() {
-    try {
-      const res = await fetch(API_URL);
-      const data = await res.json();
+    // Évite les injections HTML basiques dans l'affichage
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
 
-      if (!data.success || data.data.length === 0) {
-        contactList.innerHTML = '<p class="empty-state">Aucun contact pour le moment.</p>';
+    // ── Soumission du formulaire (ajout ou modification) ──────
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+
+      const id = idField.value;
+      const payload = {
+        name: nameField.value.trim(),
+        email: emailField.value.trim()
+      };
+
+      try {
+        let res;
+        if (id) {
+          // Modification
+          res = await fetch(`/api/users/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          // Ajout
+          res = await fetch('/api/users', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.message || 'Erreur lors de l\'enregistrement');
+        }
+
+        resetForm();
+        loadContacts();
+      } catch (err) {
+        errorMsg.textContent = err.message;
+        errorMsg.style.display = 'block';
+      }
+    });
+
+    // ── Boutons Modifier / Supprimer (délégation d'événements) ─
+    list.addEventListener('click', async (e) => {
+      const id = e.target.dataset.id;
+      if (!id) return;
+
+      if (e.target.classList.contains('btn-delete')) {
+        if (!confirm('Supprimer ce contact ?')) return;
+        try {
+          await fetch(`/api/users/${id}`, { method: 'DELETE' });
+          loadContacts();
+        } catch (err) {
+          console.error('Erreur de suppression :', err);
+        }
+      }
+
+      if (e.target.classList.contains('btn-edit')) {
+        try {
+          const res = await fetch(`/api/users/${id}`);
+          const data = await res.json();
+          const contact = data.data || data;
+
+          idField.value = contact.id;
+          nameField.value = contact.name;
+          emailField.value = contact.email;
+          submitBtn.textContent = 'Mettre à jour';
+          cancelBtn.style.display = 'inline-block';
+          nameField.focus();
+        } catch (err) {
+          console.error('Erreur de chargement du contact :', err);
+        }
+      }
+    });
+
+    // ── Annuler la modification en cours ──────────────────────
+    cancelBtn.addEventListener('click', resetForm);
+
+    function resetForm() {
+      form.reset();
+      idField.value = '';
+      submitBtn.textContent = 'Ajouter';
+      cancelBtn.style.display = 'none';
+      errorMsg.style.display = 'none';
+    }
+
+    // ── Messages ───────────────────────────────────────────────
+    const messageForm = document.getElementById('message-form');
+    const messageUserSelect = document.getElementById('message-user');
+    const messageText = document.getElementById('message-text');
+    const messageError = document.getElementById('message-error');
+    const messageList = document.getElementById('message-list');
+    const messageEmpty = document.getElementById('message-empty');
+
+    async function loadMessages() {
+      try {
+        const res = await fetch('/api/messages');
+        const data = await res.json();
+        renderMessages(data.data || data);
+      } catch (err) {
+        console.error('Erreur de chargement des messages :', err);
+      }
+    }
+
+    function renderMessages(messages) {
+      messageList.innerHTML = '';
+      if (!messages || messages.length === 0) {
+        messageEmpty.style.display = 'block';
+        return;
+      }
+      messageEmpty.style.display = 'none';
+
+      messages.forEach(msg => {
+        const date = new Date(msg.created_at).toLocaleString('fr-FR');
+        const li = document.createElement('li');
+        li.className = 'message-item';
+        li.innerHTML = `
+          <div class="message-content">
+            <div class="meta"><strong>${escapeHtml(msg.name)}</strong> (${escapeHtml(msg.email)}) — ${date}</div>
+            <p>${escapeHtml(msg.message)}</p>
+          </div>
+          <button class="btn-small btn-delete" data-msg-id="${msg.id}">Supprimer</button>
+        `;
+        messageList.appendChild(li);
+      });
+    }
+
+    messageForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      messageError.style.display = 'none';
+
+      const user_id = messageUserSelect.value;
+      const message = messageText.value.trim();
+
+      if (!user_id) {
+        messageError.textContent = 'Choisis un contact.';
+        messageError.style.display = 'block';
         return;
       }
 
-      contactList.innerHTML = data.data.map(contact => `
-        <div class="contact-row">
-          <div class="contact-info">
-            <div class="contact-name">${escapeHtml(contact.name)}</div>
-            <div class="contact-email">${escapeHtml(contact.email)}</div>
-          </div>
-          <div class="row-actions">
-            <button class="btn-edit" onclick="startEdit(${contact.id}, '${escapeAttr(contact.name)}', '${escapeAttr(contact.email)}')">Modifier</button>
-            <button class="btn-delete" onclick="deleteContact(${contact.id})">Supprimer</button>
-          </div>
-        </div>
-      `).join('');
-    } catch (err) {
-      contactList.innerHTML = '<p class="empty-state">Erreur de chargement. Le serveur tourne-t-il ?</p>';
-    }
-  }
-
-  // Sécurité basique pour éviter d'injecter du HTML depuis les données
-  function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
-  function escapeAttr(str) {
-    return String(str).replace(/'/g, "\\'");
-  }
-
-  // Passe le formulaire en mode "modification"
-  function startEdit(id, name, email) {
-    editingId = id;
-    inputName.value = name;
-    inputEmail.value = email;
-    formTitle.textContent = 'Modifier le contact';
-    submitBtn.textContent = 'Enregistrer';
-    cancelBtn.classList.add('visible');
-    inputName.focus();
-  }
-
-  // Revient en mode "ajout"
-  function resetForm() {
-    editingId = null;
-    form.reset();
-    formTitle.textContent = 'Ajouter un contact';
-    submitBtn.textContent = 'Ajouter';
-    cancelBtn.classList.remove('visible');
-  }
-
-  cancelBtn.addEventListener('click', resetForm);
-
-  // Ajout ou modification selon le mode actif
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const payload = {
-      name: inputName.value.trim(),
-      email: inputEmail.value.trim()
-    };
-
-    const isEditing = editingId !== null;
-    const url = isEditing ? `${API_URL}/${editingId}` : API_URL;
-    const method = isEditing ? 'PUT' : 'POST';
-
-    try {
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        showStatus(isEditing ? 'Contact modifié !' : 'Contact ajouté !', 'success');
-        resetForm();
-        loadContacts();
-      } else {
-        showStatus(data.message || 'Une erreur est survenue.', 'error');
+      try {
+        const res = await fetch('/api/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id, message })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.message || 'Erreur lors de l\'envoi');
+        }
+        messageForm.reset();
+        loadMessages();
+      } catch (err) {
+        messageError.textContent = err.message;
+        messageError.style.display = 'block';
       }
-    } catch (err) {
-      showStatus('Impossible de contacter le serveur.', 'error');
-    }
-  });
+    });
 
-  // Suppression d'un contact
-  async function deleteContact(id) {
-    if (!confirm('Supprimer ce contact ?')) return;
-
-    try {
-      const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
-      const data = await res.json();
-
-      if (data.success) {
-        showStatus('Contact supprimé.', 'success');
-        loadContacts();
-      } else {
-        showStatus(data.message || 'Suppression impossible.', 'error');
+    messageList.addEventListener('click', async (e) => {
+      const id = e.target.dataset.msgId;
+      if (!id) return;
+      if (!confirm('Supprimer ce message ?')) return;
+      try {
+        await fetch(`/api/messages/${id}`, { method: 'DELETE' });
+        loadMessages();
+      } catch (err) {
+        console.error('Erreur de suppression du message :', err);
       }
-    } catch (err) {
-      showStatus('Impossible de contacter le serveur.', 'error');
-    }
-  }
+    });
 
-  // Chargement initial
-  loadContacts();
-</script>
-
+    // ── Démarrage ──────────────────────────────────────────────
+    loadContacts();
+    loadMessages();
+  </script>
 </body>
 </html>
