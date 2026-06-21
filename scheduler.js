@@ -25,14 +25,14 @@ function buildSummaryText() {
 }
 
 function startScheduledTasks() {
-  // Tâche de test : s'exécute toutes les minutes
-  cron.schedule('* * * * *', () => {
+  // Tâche de test : s'exécute toutes les heures
+  cron.schedule('0 * * * *', () => {
     const heure = new Date().toLocaleTimeString('fr-FR');
     console.log(`⏰ Tâche planifiée exécutée à ${heure}`);
   });
 
-  // Récapitulatif quotidien à 18h00
-  cron.schedule('0 18 * * *', async () => {
+  // Récapitulatif toutes les 5 minutes
+  cron.schedule('0 * * * *', async () => {
     try {
       const texte = buildSummaryText();
       await sendEmail(

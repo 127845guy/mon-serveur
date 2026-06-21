@@ -211,6 +211,26 @@
       <p id="empty-msg" style="display:none;">Aucun contact pour le moment.</p>
     </div>
 
+    <h1>Envoyer un email</h1>
+
+    <div class="card">
+      <form id="send-email-form">
+        <label for="email-to">Destinataire</label>
+        <input type="email" id="email-to" required placeholder="Ex : alice@example.com">
+
+        <label for="email-subject">Sujet</label>
+        <input type="text" id="email-subject" required placeholder="Ex : Bonjour !">
+
+        <label for="email-body">Message</label>
+        <textarea id="email-body" required placeholder="Écris ton message ici..."></textarea>
+
+        <p id="email-error" style="color:#b02a2a; font-size:0.85rem; display:none;"></p>
+        <p id="email-success" style="color:#1a7a3d; font-size:0.85rem; display:none;"></p>
+
+        <button type="submit" class="btn-primary" id="email-submit-btn">Envoyer l'email</button>
+      </form>
+    </div>
+
     <h1>Messages reçus</h1>
 
     <div class="card">
@@ -468,6 +488,50 @@
         loadMessages();
       } catch (err) {
         console.error('Erreur de suppression du message :', err);
+      }
+    });
+
+    // ── Envoyer un email libre ─────────────────────────────────
+    const sendEmailForm = document.getElementById('send-email-form');
+    const emailTo = document.getElementById('email-to');
+    const emailSubject = document.getElementById('email-subject');
+    const emailBody = document.getElementById('email-body');
+    const emailError = document.getElementById('email-error');
+    const emailSuccess = document.getElementById('email-success');
+    const emailSubmitBtn = document.getElementById('email-submit-btn');
+
+    sendEmailForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      emailError.style.display = 'none';
+      emailSuccess.style.display = 'none';
+      emailSubmitBtn.disabled = true;
+      emailSubmitBtn.textContent = 'Envoi en cours...';
+
+      try {
+        const res = await fetch('/api/envoyer-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            to: emailTo.value.trim(),
+            subject: emailSubject.value.trim(),
+            message: emailBody.value.trim()
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Erreur lors de l\'envoi');
+        }
+
+        emailSuccess.textContent = 'Email envoyé !';
+        emailSuccess.style.display = 'block';
+        sendEmailForm.reset();
+      } catch (err) {
+        emailError.textContent = err.message;
+        emailError.style.display = 'block';
+      } finally {
+        emailSubmitBtn.disabled = false;
+        emailSubmitBtn.textContent = 'Envoyer l\'email';
       }
     });
 
